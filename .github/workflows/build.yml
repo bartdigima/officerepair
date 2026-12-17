@@ -1,0 +1,17 @@
+name: Build kleine Windows EXE
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Compileer native EXE
+        shell: cmd
+        run: cl /nologo /O2 /EHsc /std:c++17 /MT /DUNICODE /D_UNICODE main.cpp /link /SUBSYSTEM:WINDOWS /OUT:DigimaCacheCleaner.exe shell32.lib ole32.lib user32.lib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DigimaCacheCleaner
+          path: DigimaCacheCleaner.exe
